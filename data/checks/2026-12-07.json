@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "attempts": [
+    {
+      "status": "failed",
+      "checkedAt": "2026-12-07T09:53:42+00:00",
+      "error": "societal-impacts shrank unexpectedly (30 -> 24); original catalogue preserved",
+      "newIds": [],
+      "changedIds": []
+    }
+  ]
+}
