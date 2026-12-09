@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-09",
+    "status": "success",
+    "checkedAt": "2026-12-09T12:52:11+00:00",
+    "attempts": 1,
+    "total": 121,
+    "error": null,
+    "newIds": []
+  },
+  {
     "date": "2026-12-08",
     "status": "success",
     "checkedAt": "2026-12-08T11:54:27+00:00",
