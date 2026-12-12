@@ -2,8 +2,8 @@
   {
     "date": "2026-12-12",
     "status": "failed",
-    "checkedAt": "2026-12-11T16:28:11+00:00",
-    "attempts": 1,
+    "checkedAt": "2026-12-12T15:38:46+00:00",
+    "attempts": 2,
     "newIds": [],
     "total": null,
     "error": "societal-impacts shrank unexpectedly (30 -> 25); original catalogue preserved"

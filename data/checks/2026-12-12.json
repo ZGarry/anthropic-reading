@@ -8,6 +8,13 @@
       "error": "societal-impacts shrank unexpectedly (30 -> 25); original catalogue preserved",
       "newIds": [],
       "changedIds": []
+    },
+    {
+      "status": "failed",
+      "checkedAt": "2026-12-12T15:38:46+00:00",
+      "error": "societal-impacts shrank unexpectedly (30 -> 25); original catalogue preserved",
+      "newIds": [],
+      "changedIds": []
     }
   ]
 }
