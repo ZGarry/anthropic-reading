@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-20",
+    "status": "failed",
+    "checkedAt": "2026-12-20T06:27:51+00:00",
+    "attempts": 1,
+    "newIds": [],
+    "total": null,
+    "error": "societal-impacts shrank unexpectedly (30 -> 25); original catalogue preserved"
+  },
+  {
     "date": "2026-12-19",
     "status": "failed",
     "checkedAt": "2026-12-19T06:20:09+00:00",
