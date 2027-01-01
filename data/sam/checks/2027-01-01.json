@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "attempts": [
+    {
+      "status": "success",
+      "checkedAt": "2027-01-01T05:55:46+00:00",
+      "total": 121,
+      "pages": 13,
+      "livePostCount": 121,
+      "newIds": [],
+      "baseline": false,
+      "changedIds": [],
+      "noLongerListed": []
+    }
+  ]
+}

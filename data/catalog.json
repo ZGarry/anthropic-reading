@@ -6850,7 +6850,8 @@
     "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
     "categories": [
       "announcements",
-      "beneficial-deployments"
+      "beneficial-deployments",
+      "physical-ai"
     ],
     "sources": [
       "News"
@@ -8053,5 +8054,489 @@
     "addedOn": "2026-11-26",
     "number": 510,
     "source": "Engineering / Research"
+  },
+  {
+    "id": "server-firmware-vulnerability",
+    "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+    "date": "2026-11-30",
+    "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "categories": [
+      "frontier-red-team"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 511,
+    "source": "Research"
+  },
+  {
+    "id": "finding-logic-bugs",
+    "title": "Finding logic bugs without general-purpose bug oracles",
+    "date": "2026-12-02",
+    "url": "https://www.anthropic.com/research/finding-logic-bugs",
+    "categories": [
+      "frontier-red-team"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 512,
+    "source": "Research"
+  },
+  {
+    "id": "joint-statement-post-quantum-cryptography",
+    "title": "Joint statement on transition to post-quantum cryptography",
+    "date": "2026-12-02",
+    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "categories": [
+      "security"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 513,
+    "source": "News"
+  },
+  {
+    "id": "wellbeing-ai-use",
+    "title": "Wellbeing and AI use: A study of 2,000 Claude users",
+    "date": "2026-12-02",
+    "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+    "categories": [
+      "societal-impacts"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 514,
+    "source": "Research"
+  },
+  {
+    "id": "2026-midterms",
+    "title": "Looking back on the 2026 midterms",
+    "date": "2026-12-03",
+    "url": "https://www.anthropic.com/research/2026-midterms",
+    "categories": [
+      "other"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 515,
+    "source": "Research"
+  },
+  {
+    "id": "honeytokens",
+    "title": "Containing AI agents with honeytokens",
+    "date": "2026-12-03",
+    "url": "https://www.anthropic.com/research/honeytokens",
+    "categories": [
+      "frontier-red-team"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 516,
+    "source": "Research"
+  },
+  {
+    "id": "measuring-capabilities-pacing-frontier",
+    "title": "Measuring model capabilities for pacing the frontier",
+    "date": "2026-12-04",
+    "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "categories": [
+      "other"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 517,
+    "source": "Research"
+  },
+  {
+    "id": "joint-statement-cryptography",
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "date": "2026-12-05",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "categories": [
+      "announcements"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 518,
+    "source": "News"
+  },
+  {
+    "id": "social-science-rct",
+    "title": "Can coding agents accelerate social science?",
+    "date": "2026-12-07",
+    "url": "https://www.anthropic.com/research/social-science-rct",
+    "categories": [
+      "economics"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 519,
+    "source": "Research"
+  },
+  {
+    "id": "new-dwarf-planet-hidden-in-public-data",
+    "title": "A new dwarf planet, hidden in public data",
+    "date": "2026-12-08",
+    "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "categories": [
+      "science"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 520,
+    "source": "Research"
+  },
+  {
+    "id": "multi-agent-governance",
+    "title": "The political economy of multi-agent governance",
+    "date": "2026-12-09",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "categories": [
+      "societal-impacts"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 521,
+    "source": "Research"
+  },
+  {
+    "id": "acceleration-in-ai-capabilities",
+    "title": "Understanding the acceleration in AI capabilities",
+    "date": "2026-12-10",
+    "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+    "categories": [
+      "economics"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 522,
+    "source": "Research"
+  },
+  {
+    "id": "risk-report-updates",
+    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "date": "2026-12-10",
+    "url": "https://www.anthropic.com/news/risk-report-updates",
+    "categories": [
+      "announcements"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 523,
+    "source": "News"
+  },
+  {
+    "id": "disrupting-deceptive-recruitment-russia",
+    "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    "categories": [
+      "security"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 524,
+    "source": "News"
+  },
+  {
+    "id": "economic-index-data-release-december-2026",
+    "title": "Anthropic Economic Index data release: December 2026",
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+    "categories": [
+      "economics"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 525,
+    "source": "Research"
+  },
+  {
+    "id": "economic-index-december-2026-report",
+    "title": "Anthropic Economic Index report: Undercurrents",
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "categories": [
+      "economics"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 526,
+    "source": "Research"
+  },
+  {
+    "id": "policy-principles-embedded-evaluators",
+    "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "categories": [
+      "policy"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 527,
+    "source": "News"
+  },
+  {
+    "id": "scaling-agents",
+    "title": "Evidence from scaling agents at Anthropic",
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "categories": [
+      "other"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 528,
+    "source": "Research"
+  },
+  {
+    "id": "model-hardware-standard-arm",
+    "title": "Advancing the Model Hardware Standard with Arm",
+    "date": "2026-12-16",
+    "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "categories": [
+      "announcements",
+      "physical-ai"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 529,
+    "source": "News"
+  },
+  {
+    "id": "conjectures",
+    "title": "Introducing Claude Conjectures",
+    "date": "2026-12-17",
+    "url": "https://www.anthropic.com/conjectures",
+    "categories": [
+      "announcements",
+      "science"
+    ],
+    "sources": [
+      "News",
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 530,
+    "source": "News / Research"
+  },
+  {
+    "id": "progress-on-flashprove",
+    "title": "Progress on FlashProve: New features and improved efficiency",
+    "date": "2026-12-17",
+    "url": "https://www.anthropic.com/research/progress-on-flashprove",
+    "categories": [
+      "other"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 531,
+    "source": "Research"
+  },
+  {
+    "id": "expanding-safeguards-ai-research",
+    "title": "Expanding our safeguards on AI research",
+    "date": "2026-12-18",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "categories": [
+      "safeguards"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 532,
+    "source": "News"
+  },
+  {
+    "id": "ai-changing-ai-research",
+    "title": "How AI is changing AI research",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+    "categories": [
+      "other"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 533,
+    "source": "Research"
+  },
+  {
+    "id": "aligning-claude",
+    "title": "Sharing our current approach to aligning Claude",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/research/aligning-claude",
+    "categories": [
+      "alignment"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 534,
+    "source": "Research"
+  },
+  {
+    "id": "claude-opus-5-6-and-sonnet-5-6",
+    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "categories": [
+      "announcements",
+      "models"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 535,
+    "source": "News"
+  },
+  {
+    "id": "piloting-a-speed-limit",
+    "title": "Piloting a speed limit on AI self-improvement",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "categories": [
+      "policy"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 536,
+    "source": "News"
+  },
+  {
+    "id": "updating-claudes-constitution",
+    "title": "Updating Claude’s constitution",
+    "date": "2026-12-21",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "categories": [
+      "policy"
+    ],
+    "sources": [
+      "News"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 537,
+    "source": "News"
+  },
+  {
+    "id": "oss-scanner-dec-2026",
+    "title": "OSS Scanner: Early results and updates",
+    "date": "2026-12-22",
+    "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "categories": [
+      "frontier-red-team"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 538,
+    "source": "Research"
+  },
+  {
+    "id": "will-claude-discover-dark-matter",
+    "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+    "date": "2026-12-22",
+    "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "categories": [
+      "science"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 539,
+    "source": "Research"
+  },
+  {
+    "id": "tools-for-a-golden-library",
+    "title": "Tools for building a golden library for all of mathematics",
+    "date": "2026-12-23",
+    "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+    "categories": [
+      "science"
+    ],
+    "sources": [
+      "Research"
+    ],
+    "defaultRead": false,
+    "addedOn": "2027-01-01",
+    "number": 540,
+    "source": "Research"
   }
 ]
