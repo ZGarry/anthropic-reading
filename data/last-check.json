@@ -1,42 +1,9 @@
 {
   "status": "success",
-  "checkedAt": "2027-01-01T05:55:40+00:00",
+  "checkedAt": "2027-01-01T08:28:19+00:00",
   "total": 540,
-  "newIds": [
-    "piloting-a-speed-limit",
-    "updating-claudes-constitution",
-    "claude-opus-5-6-and-sonnet-5-6",
-    "expanding-safeguards-ai-research",
-    "conjectures",
-    "model-hardware-standard-arm",
-    "disrupting-deceptive-recruitment-russia",
-    "policy-principles-embedded-evaluators",
-    "risk-report-updates",
-    "joint-statement-cryptography",
-    "joint-statement-post-quantum-cryptography",
-    "tools-for-a-golden-library",
-    "will-claude-discover-dark-matter",
-    "aligning-claude",
-    "ai-changing-ai-research",
-    "progress-on-flashprove",
-    "scaling-agents",
-    "economic-index-data-release-december-2026",
-    "economic-index-december-2026-report",
-    "acceleration-in-ai-capabilities",
-    "multi-agent-governance",
-    "new-dwarf-planet-hidden-in-public-data",
-    "social-science-rct",
-    "measuring-capabilities-pacing-frontier",
-    "2026-midterms",
-    "wellbeing-ai-use",
-    "oss-scanner-dec-2026",
-    "honeytokens",
-    "finding-logic-bugs",
-    "server-firmware-vulnerability"
-  ],
-  "changedIds": [
-    "model-hardware-standard-research-preview"
-  ],
+  "newIds": [],
+  "changedIds": [],
   "sourceCounts": {
     "News": 297,
     "Research": 229,
@@ -52,11 +19,5 @@
     "claude-fable-and-mythos-5-1",
     "long-running-Claude",
     "threat-intelligence-report-september-2026"
-  ],
-  "teamCountDrops": {
-    "societal-impacts": {
-      "previous": 30,
-      "current": 25
-    }
-  }
+  ]
 }
