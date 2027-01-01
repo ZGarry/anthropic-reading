@@ -1,14 +1,13 @@
 """Refresh official listing snapshots without changing any reading state.
 
 Run from any directory: python scripts/refresh_catalog.py
-Fails before writing if a source cannot be parsed or loses a substantial number
-of records. Existing records and IDs are retained, including removed listings.
+Fails before writing if a source cannot be parsed or shrinks unexpectedly.
+Existing records and IDs are retained, including removed listings.
 """
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urljoin, urlsplit
-from collections import Counter
 import json, re, os
 import requests
 from bs4 import BeautifulSoup
@@ -48,7 +47,7 @@ def post_slug(post):
     return slug or (urlsplit(link).path.rstrip('/').split('/')[-1] if link else None)
 
 
-def paginated_posts(decoded):
+def paginated_posts(decoded, expected_team=None):
     """Follow the same public listing pages as the website's Load more button."""
     decoder = json.JSONDecoder()
     def field(name):
@@ -61,6 +60,8 @@ def paginated_posts(decoded):
         return None  # Older pages embed the complete posts array.
     door, page, expected = field('door'), field('initialPage'), field('articleCount')
     kind, slug = door.get('kind'), door.get('slug')
+    if expected_team and (kind != 'team' or slug != expected_team):
+        raise ValueError('Unexpected listing for team: ' + expected_team)
     if kind not in ('news', 'research', 'team', 'newsCategory', 'collection'):
         raise ValueError('Unsupported listing door')
     if slug is not None and not re.fullmatch(r'[a-z0-9-]+', slug):
@@ -102,7 +103,8 @@ def read_listing(item):
     decoded = ''.join(chunks)
     decoder = json.JSONDecoder()
     posts = {}
-    paged = paginated_posts(decoded)
+    team = name if urlsplit(url).path.startswith('/research/team/') else None
+    paged = paginated_posts(decoded, expected_team=team)
     if paged is not None:
         for post in paged:
             slug = post_slug(post)
@@ -145,7 +147,7 @@ def read_listing(item):
             records[slug] = dict(id=slug, title=heading.get_text(' ', strip=True), date=date,
                                  url=urljoin(BASE, link['href']), categories=['engineering'], sources=['Engineering'])
     if not records: raise ValueError('No articles parsed: ' + name)
-    return name, records
+    return name, records, team is not None and paged is not None
 
 def verify_new(article):
     response = request(article['url'])
@@ -188,18 +190,34 @@ def record_check(report):
     atomic_json(DIST / 'checks.json', summaries)
     (DIST / 'checks.js').write_text('window.DAILY_CHECKS = '+json.dumps(summaries, ensure_ascii=False, separators=(',', ':'))+';\n', encoding='utf-8')
 
-def main():
-    old = json.loads((DATA / 'catalog.json').read_text(encoding='utf-8'))
-    previous = json.loads((DIST / 'catalog-meta.json').read_text(encoding='utf-8')) if (DIST / 'catalog-meta.json').exists() else {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        sections = dict(pool.map(read_listing, URLS.items()))
-    counts = {name: len(items) for name, items in sections.items()}
+def validate_counts(counts, previous, old, verified_teams, unlisted):
+    # Team membership can change without any article leaving the catalogue.
+    # Compare with the last successful run, since old also contains delisted IDs.
+    team_drops = {}
     for name, count in counts.items():
         baseline = previous.get('sourceCounts', {}).get(name, 0)
         if name in ('News', 'Research', 'Engineering'):
             baseline = max(baseline, sum(name in a['sources'] for a in old))
         if baseline and count < baseline * .85:
+            if name in verified_teams and count > 0 and unlisted <= set(previous.get('noLongerListed', [])):
+                team_drops[name] = {'previous': baseline, 'current': count}
+                continue
             raise ValueError(f'{name} shrank unexpectedly ({baseline} -> {count}); original catalogue preserved')
+    return team_drops
+
+def main():
+    old = json.loads((DATA / 'catalog.json').read_text(encoding='utf-8'))
+    previous = json.loads((DIST / 'catalog-meta.json').read_text(encoding='utf-8')) if (DIST / 'catalog-meta.json').exists() else {}
+    last_path = DATA / 'last-check.json'
+    if last_path.exists():
+        last = json.loads(last_path.read_text(encoding='utf-8'))
+        if last.get('status') == 'success' and last.get('checkedAt') == previous.get('checkedAt'):
+            previous['noLongerListed'] = last.get('noLongerListed', [])
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        listings = list(pool.map(read_listing, URLS.items()))
+    sections = {name: items for name, items, _ in listings}
+    verified_teams = {name for name, _, verified in listings if verified}
+    counts = {name: len(items) for name, items in sections.items()}
     incoming = {}
     for name, records in sections.items():
         for slug, a in records.items():
@@ -209,7 +227,10 @@ def main():
                 item['categories'] = sorted(set(item['categories'] + a['categories']))
                 item['sources'] = sorted(set(item['sources'] + a['sources']))
                 if name == 'Engineering': item['url'] = a['url']
-    fresh = [a for slug, a in incoming.items() if slug not in {x['id'] for x in old}]
+    old_ids = {x['id'] for x in old}
+    unlisted = old_ids - incoming.keys()
+    team_drops = validate_counts(counts, previous, old, verified_teams, unlisted)
+    fresh = [a for slug, a in incoming.items() if slug not in old_ids]
     with ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(verify_new, fresh))
     now = datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -252,7 +273,9 @@ def main():
     if new_ids or changed_ids:
         history.append(dict(checkedAt=now, newIds=new_ids, changedIds=changed_ids))
     report = dict(status='success', checkedAt=now, total=len(articles), newIds=new_ids, changedIds=changed_ids,
-                  sourceCounts=counts, noLongerListed=sorted(set(records) - set(incoming)))
+                  sourceCounts=counts, noLongerListed=sorted(unlisted))
+    if team_drops:
+        report['teamCountDrops'] = team_drops
     # All network and validation work is complete before any catalogue is written.
     atomic_json(DATA / 'catalog.json', articles)
     atomic_json(DIST / 'catalog-meta.json', meta)

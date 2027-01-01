@@ -23,7 +23,8 @@ class ListingTests(unittest.TestCase):
         last = Mock()
         last.json.return_value = dict(posts=[linked], hasNextPage=False)
         with patch.object(refresh, 'request', side_effect=[first, last]) as request:
-            _, records = refresh.read_listing(('News', refresh.BASE + '/news'))
+            _, records, verified_team = refresh.read_listing(('News', refresh.BASE + '/news'))
+        self.assertFalse(verified_team)
         self.assertEqual(set(records), {'first', 'real-link'})
         self.assertEqual(records['real-link']['url'], refresh.BASE + '/research/real-link')
         self.assertEqual(records['real-link']['categories'], ['announcements'])
@@ -36,7 +37,8 @@ class ListingTests(unittest.TestCase):
         last = Mock()
         last.json.return_value = dict(posts=[post('second')], hasNextPage=False)
         with patch.object(refresh, 'request', side_effect=[first, last]) as request:
-            _, records = refresh.read_listing(('Engineering', refresh.BASE + '/engineering'))
+            _, records, verified_team = refresh.read_listing(('Engineering', refresh.BASE + '/engineering'))
+        self.assertFalse(verified_team)
         self.assertEqual(records['engineering-post']['url'], refresh.BASE + '/research/engineering-post')
         self.assertEqual(request.call_args_list[1].args[0], refresh.BASE + '/listing/team-engineering/default/2')
 
@@ -59,6 +61,23 @@ class ListingTests(unittest.TestCase):
         payload = json.dumps({'posts': [post('legacy')]}, separators=(',', ':'))
         content = ('<script>self.__next_f.push(' + json.dumps([1, payload]) + ')</script>').encode()
         with patch.object(refresh, 'request', return_value=Mock(content=content)) as request:
-            _, records = refresh.read_listing(('News', refresh.BASE + '/news'))
+            _, records, verified_team = refresh.read_listing(('News', refresh.BASE + '/news'))
+        self.assertFalse(verified_team)
         self.assertEqual(set(records), {'legacy'})
         self.assertEqual(request.call_count, 1)
+
+    def test_team_count_drop_requires_complete_matching_listing(self):
+        team = 'societal-impacts'
+        item = team, refresh.URLS[team]
+        door = {'kind': 'team', 'slug': team}
+        posts = [post('first')]
+        with patch.object(refresh, 'request', return_value=Mock(content=html(posts, door=door))):
+            self.assertTrue(refresh.read_listing(item)[2])
+        for content in [html(posts, count=2, door=door), html(posts, door={'kind': 'team', 'slug': 'alignment'})]:
+            with patch.object(refresh, 'request', return_value=Mock(content=content)):
+                with self.assertRaises(ValueError):
+                    refresh.read_listing(item)
+        payload = json.dumps({'posts': posts}, separators=(',', ':'))
+        legacy = ('<script>self.__next_f.push(' + json.dumps([1, payload]) + ')</script>').encode()
+        with patch.object(refresh, 'request', return_value=Mock(content=legacy)):
+            self.assertFalse(refresh.read_listing(item)[2])

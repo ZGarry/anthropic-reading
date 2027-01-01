@@ -10,6 +10,21 @@ refresh=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(refresh)
 
 class DailyCheckTests(unittest.TestCase):
+    def test_verified_team_shrink_with_no_new_missing_ids(self):
+        team = 'societal-impacts'
+        previous = {'sourceCounts': {team: 30}, 'noLongerListed': ['archived']}
+        drops = refresh.validate_counts({team: 25}, previous, [], {team}, {'archived'})
+        self.assertEqual(drops, {team: {'previous': 30, 'current': 25}})
+        for verified, missing in [(set(), {'archived'}), ({team}, {'newly-missing'})]:
+            with self.subTest(verified=verified, missing=missing):
+                with self.assertRaisesRegex(ValueError, 'shrank unexpectedly'):
+                    refresh.validate_counts({team: 25}, previous, [], verified, missing)
+
+    def test_primary_source_shrink_still_fails(self):
+        for source in ('News', 'Research', 'Engineering'):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'shrank unexpectedly'):
+                refresh.validate_counts({source: 25}, {'sourceCounts': {source: 30}}, [], set(), set())
+
     def test_china_day_and_multiple_attempts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'dist').mkdir()
