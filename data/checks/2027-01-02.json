@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "attempts": [
+    {
+      "status": "success",
+      "checkedAt": "2027-01-02T07:47:31+00:00",
+      "total": 540,
+      "newIds": [],
+      "changedIds": [],
+      "sourceCounts": {
+        "News": 297,
+        "Research": 229,
+        "Engineering": 30,
+        "alignment": 51,
+        "economics": 32,
+        "interpretability": 35,
+        "societal-impacts": 25,
+        "frontier-red-team": 41,
+        "science": 25
+      },
+      "noLongerListed": [
+        "claude-fable-and-mythos-5-1",
+        "long-running-Claude",
+        "threat-intelligence-report-september-2026"
+      ]
+    }
+  ]
+}
